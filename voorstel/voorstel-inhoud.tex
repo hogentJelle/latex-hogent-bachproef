@@ -1,84 +1,179 @@
 %---------- Inleiding ---------------------------------------------------------
 
-% TODO: Is dit voorstel gebaseerd op een paper van Research Methods die je
-% vorig jaar hebt ingediend? Heb je daarbij eventueel samengewerkt met een
-% andere student?
-% Zo ja, haal dan de tekst hieronder uit commentaar en pas aan.
-
-%\paragraph{Opmerking}
-
-% Dit voorstel is gebaseerd op het onderzoeksvoorstel dat werd geschreven in het
-% kader van het vak Research Methods dat ik (vorig/dit) academiejaar heb
-% uitgewerkt (met medesturent VOORNAAM NAAM als mede-auteur).
-% 
-
 \section{Inleiding}%
 \label{sec:inleiding}
 
-Waarover zal je bachelorproef gaan? Introduceer het thema en zorg dat volgende zaken zeker duidelijk aanwezig zijn:
+% TODO: Kader het thema (1 à 2 paragrafen).
+% - Java en Spring Boot zijn de standaard voor enterprise-backends / REST API's.
+% - Die applicaties draaien steeds vaker in containers (Docker, Kubernetes)
+%   en serverless omgevingen, waar je betaalt per geheugen en per opstart.
+% - Moderne frameworks (Quarkus, Micronaut) en GraalVM native image beloven
+%   een lager resourcegebruik.
+TODO kadering van het thema.
 
-\begin{itemize}
-  \item kaderen thema
-  \item de doelgroep
-  \item de probleemstelling en (centrale) onderzoeksvraag
-  \item de onderzoeksdoelstelling
-\end{itemize}
+% TODO: Doelgroep — concreet, géén "bedrijven" of "developers" in het algemeen.
+% Bv. het ontwikkelteam van de co-promotor (Synalco) dat Spring Boot-API's
+% in containers draait.
+TODO doelgroep.
 
-Denk er aan: een typische bachelorproef is \textit{toegepast onderzoek}, wat betekent dat je start vanuit een concrete probleemsituatie in bedrijfscontext, een \textbf{casus}. Het is belangrijk om je onderwerp goed af te bakenen: je gaat voor die \textit{ene specifieke probleemsituatie} op zoek naar een goede oplossing, op basis van de huidige kennis in het vakgebied.
+\begin{probleemstelling}
+  % TODO: concrete casus! Waar loopt het mis, bij wie, en hoe merk je het?
+  % Bv.: Synalco draait X Spring Boot REST API's in Kubernetes. Elke instantie
+  % gebruikt veel RAM en start traag op, waardoor opschalen traag gaat en de
+  % infrastructuurkost hoog is. Oorzaak: veel werk bij het opstarten
+  % (classpath scanning, reflectie, proxies, JIT-opwarming).
+  TODO concrete probleemstelling.
+\end{probleemstelling}
 
-De doelgroep moet ook concreet en duidelijk zijn, dus geen algemene of vaag gedefinieerde groepen zoals \emph{bedrijven}, \emph{developers}, \emph{Vlamingen}, enz. Je richt je in elk geval op it-professionals, een bachelorproef is geen populariserende tekst. Eén specifiek bedrijf (die te maken hebben met een concrete probleemsituatie) is dus beter dan \emph{bedrijven} in het algemeen.
+\begin{hoofdvraag}
+  % Geen ja-neevraag, geen opzoekvraag.
+  % TODO: definitief maken met je promotor.
+  In hoeverre verbeteren Quarkus en Micronaut het resourcegebruik (geheugen,
+  opstarttijd, imagegrootte) en de performantie van een REST API ten opzichte
+  van Spring Boot, zowel op de JVM als als native image, en welke stappen zijn
+  nodig om een bestaande Spring Boot-applicatie naar het beste alternatief te
+  migreren?
+\end{hoofdvraag}
 
-Formuleer duidelijk de onderzoeksvraag! De begeleiders lezen nog steeds te veel voorstellen waarin we geen onderzoeksvraag terugvinden.
+\begin{deelvragenprobleem}
+  \begin{itemize}
+    \item Welke factoren bij het opstarten en uitvoeren van een Spring
+      Boot-applicatie zorgen voor een hoog geheugengebruik en een trage
+      opstart?
+    \item Hoe gedraagt de Java Virtual Machine zich in een containeromgeving
+      (Docker, Kubernetes) qua geheugen en opstarttijd?
+    \item Welke metrieken bepalen of een REST API ``performant'' en
+      ``resource-efficiënt'' is, en hoe meet je die objectief?
+  \end{itemize}
+\end{deelvragenprobleem}
 
-Schrijf ook iets over de doelstelling. Wat zie je als het concrete eindresultaat van je onderzoek, naast de uitgeschreven scriptie? Is het een proof-of-concept, een rapport met aanbevelingen, \ldots Met welk eindresultaat kan je je bachelorproef als een succes beschouwen?
+\begin{deelvragenoplossing}
+  \begin{itemize}
+    \item Welke Java-frameworks en -technologieën bestaan er om performantie
+      en resourcegebruik te verbeteren (longlist), en welke zijn relevant
+      voor dit onderzoek (shortlist)?
+    \item Via welke technieken (bv.\ compile-time dependency injection,
+      GraalVM native image, virtual threads) pakken Quarkus en Micronaut de
+      knelpunten van Spring Boot aan?
+    \item Wat zijn de nadelen en beperkingen van deze alternatieven
+      (buildtijd, reflectie, ecosysteem, leercurve)?
+    \item Welke stappen en praktische problemen zijn er bij het migreren van
+      een Spring Boot-applicatie naar Quarkus of Micronaut?
+  \end{itemize}
+\end{deelvragenoplossing}
 
-%---------- Stand van zaken ---------------------------------------------------
+% TODO: Onderzoeksdoelstelling — wanneer is je bachelorproef een succes?
+% Concreet eindresultaat, bv.:
+% - een PoC: dezelfde REST API in Spring Boot, Quarkus en Micronaut
+%   (JVM + native), met een Node.js-baseline met dezelfde database en
+%   hetzelfde functionele gedrag;
+% - een reproduceerbare benchmark-opstelling (in je GitHub-repo);
+% - een vergelijkingsrapport met aanbeveling;
+% - een migratiestappenplan.
+TODO onderzoeksdoelstelling.
+
+%---------- Literatuurstudie --------------------------------------------------
 
 \section{Literatuurstudie}%
 \label{sec:literatuurstudie}
 
-Hier beschrijf je de \emph{state-of-the-art} rondom je gekozen onderzoeksdomein, d.w.z.\ een inleidende, doorlopende tekst over het onderzoeksdomein van je bachelorproef. Je steunt daarbij heel sterk op de professionele \emph{vakliteratuur}, en niet zozeer op populariserende teksten voor een breed publiek. Wat is de huidige stand van zaken in dit domein, en wat zijn nog eventuele open vragen (die misschien de aanleiding waren tot je onderzoeksvraag!)?
+% Bronvermelding BINNEN de zin, meteen bij de bewering.
+% \autocite{KEY} => (Auteur, jaar)   \textcite{KEY} => Auteur (jaar)
 
-Je mag de titel van deze sectie ook aanpassen (literatuurstudie, stand van zaken, enz.). Zijn er al gelijkaardige onderzoeken gevoerd? Wat concluderen ze? Wat is het verschil met jouw onderzoek?
+\subsection{Probleemdomein: resourcegebruik van Java-applicaties}
 
-Verwijs bij elke introductie van een term of bewering over het domein naar de vakliteratuur, bijvoorbeeld~\autocite{Hykes2013}! Denk zeker goed na welke werken je refereert en waarom.
+% TODO:
+% - Werking van de JVM: class loading, JIT, heap/native memory
+%   \autocite{Staerk2012}.
+% - Native Memory Tracking \autocite{Oracle2025}.
+% - JVM in containers: geheugenlimieten, cold start bij serverless
+%   \autocite{Zhang2021}.
+% - Waarom Spring Boot zwaar is bij het opstarten (reflectie, scanning, proxies).
+TODO tekst probleemdomein.
 
-Draag zorg voor correcte literatuurverwijzingen! Een bronvermelding hoort thuis \emph{binnen} de zin waar je je op die bron baseert, dus niet er buiten! Maak meteen een verwijzing als je gebruik maakt van een bron. Doe dit dus \emph{niet} aan het einde van een lange paragraaf. Baseer nooit teveel aansluitende tekst op eenzelfde bron.
+\subsection{Oplossingsdomein: moderne Java-frameworks}
 
-Als je informatie over bronnen verzamelt in JabRef, zorg er dan voor dat alle nodige info aanwezig is om de bron terug te vinden (zoals uitvoerig besproken in de lessen Research Methods).
+% TODO:
+% - Quarkus en Micronaut: compile-time DI / build-time processing.
+% - GraalVM native image (ook beschikbaar voor Spring Boot 3!).
+% - Virtual threads \autocite{QuarkusVirtualThreads}.
+% - Micronaut \autocite{Singh2021}.
+TODO tekst oplossingsdomein.
 
-% Voor literatuurverwijzingen zijn er twee belangrijke commando's:
-% \autocite{KEY} => (Auteur, jaartal) Gebruik dit als de naam van de auteur
-%   geen onderdeel is van de zin.
-% \textcite{KEY} => Auteur (jaartal)  Gebruik dit als de auteursnaam wel een
-%   functie heeft in de zin (bv. ``Uit onderzoek door Doll & Hill (1954) bleek
-%   ...'')
+\subsection{Gelijkaardig onderzoek}
 
-Je mag deze sectie nog verder onderverdelen in subsecties als dit de structuur van de tekst kan verduidelijken.
+% TODO: wat concluderen bestaande vergelijkingen, en wat doe jij anders?
+% - \textcite{Wycislik2023}: vergelijking JVM-frameworks voor microservices.
+% - \textcite{Jelen2021}: Spring Boot vs Micronaut vs Quarkus.
+% - \textcite{Sharma2024}: vergelijking backendtechnologieën.
+% Jouw meerwaarde: JVM én native, Node.js-baseline, migratiestrategie, casus.
+TODO gelijkaardig onderzoek en de leemte die jouw onderzoek opvult.
 
 %---------- Methodologie ------------------------------------------------------
+
 \section{Methodologie}%
 \label{sec:methodologie}
 
-Hier beschrijf je hoe je van plan bent het onderzoek te voeren. Welke onderzoekstechniek ga je toepassen om elk van je onderzoeksvragen te beantwoorden? Gebruik je hiervoor literatuurstudie, interviews met belanghebbenden (bv.~voor requirements-analyse), experimenten, simulaties, vergelijkende studie, risico-analyse, PoC, \ldots?
+% TODO: Elke deelvraag moet door minstens één stap beantwoord worden.
+% Type onderzoek: vergelijkende studie + PoC. Geen enquêtes.
 
-Valt je onderwerp onder één van de typische soorten bachelorproeven die besproken zijn in de lessen Research Methods (bv.\ vergelijkende studie of risico-analyse)? Zorg er dan ook voor dat we duidelijk de verschillende stappen terug vinden die we verwachten in dit soort onderzoek!
+\paragraph{Fase 1 — Literatuurstudie (TODO weken)}
+% Beantwoordt: deelvragen probleemdomein 1–3, oplossingsdomein 2–3.
+% Deliverable: hoofdstuk literatuurstudie.
+TODO.
 
-Vermijd onderzoekstechnieken die geen objectieve, meetbare resultaten kunnen opleveren. Enquêtes, bijvoorbeeld, zijn voor een bachelorproef informatica meestal \textbf{niet geschikt}. De antwoorden zijn eerder meningen dan feiten en in de praktijk blijkt het ook bijzonder moeilijk om voldoende respondenten te vinden. Studenten die een enquête willen voeren, hebben meestal ook geen goede definitie van de populatie, waardoor ook niet kan aangetoond worden dat eventuele resultaten representatief zijn.
+\paragraph{Fase 2 — Longlist en shortlist (TODO weken)}
+% Beantwoordt: oplossingsdomein 1.
+% Longlist: Spring Boot, Quarkus, Micronaut, Helidon, Vert.x, Javalin, …
+% Shortlist-criteria (bv. maturiteit, community, native-ondersteuning,
+% REST-ondersteuning). Node.js enkel als baseline.
+% Deliverable: requirements + tabel longlist/shortlist.
+TODO.
 
-Uit dit onderdeel moet duidelijk naar voor komen dat je bachelorproef ook technisch voldoen\-de diepgang zal bevatten. Het zou niet kloppen als een bachelorproef informatica ook door bv.\ een student marketing zou kunnen uitgevoerd worden.
+\paragraph{Fase 3 — Proof-of-concept (TODO weken)}
+% Dezelfde REST API (groot genoeg, niet te klein: CRUD + database + …)
+% in elk framework, JVM én native. Zelfde database en functioneel gedrag.
+% Variabelen isoleren: zelfde hardware, Docker-limieten, Java-versie/distributie.
+% Deliverable: code in GitHub-repo.
+TODO.
 
-Je beschrijft ook al welke tools (hardware, software, diensten, \ldots) je denkt hiervoor te gebruiken of te ontwikkelen.
+\paragraph{Fase 4 — Metingen (TODO weken)}
+% Metrieken: opstarttijd (tot eerste response), RAM in rust en onder belasting,
+% imagegrootte, throughput (req/s), latency (p50/p95/p99), CPU-gebruik.
+% Tools: bv. Docker stats, k6/JMeter/Gatling, Prometheus/Grafana.
+% Meerdere herhalingen, warm-up apart meten.
+% Deliverable: ruwe data + analyse.
+TODO.
 
-Probeer ook een tijdschatting te maken. Hoe lang zal je met elke fase van je onderzoek bezig zijn en wat zijn de concrete \emph{deliverables} in elke fase?
+\paragraph{Fase 5 — Migratie (TODO weken)}
+% Beantwoordt: oplossingsdomein 4.
+% Migreer de Spring Boot-PoC naar het beste alternatief en documenteer
+% elke stap en elk probleem.
+% Deliverable: migratiestappenplan.
+TODO.
+
+\paragraph{Fase 6 — Conclusie en rapportage (TODO weken)}
+% Deliverable: scriptie + aanbeveling voor de doelgroep.
+TODO.
+
+% TODO (optioneel): een tabel of Gantt-grafiek met de tijdsplanning.
 
 %---------- Verwachte resultaten ----------------------------------------------
+
 \section{Verwacht resultaat, conclusie}%
 \label{sec:verwachte_resultaten}
 
-Hier beschrijf je welke resultaten je verwacht. Als je metingen en simulaties uitvoert, kan je hier al mock-ups maken van de grafieken samen met de verwachte conclusies. Benoem zeker al je assen en de onderdelen van de grafiek die je gaat gebruiken. Dit zorgt ervoor dat je concreet weet welk soort data je moet verzamelen en hoe je die moet meten.
+% TODO: verwachte resultaten met motivatie.
+% Bv.: native images van Quarkus/Micronaut starten veel sneller en gebruiken
+% minder RAM; op de JVM is het verschil kleiner; bij langdurige belasting kan
+% de JVM (JIT) qua throughput gelijk of beter scoren dan native.
+TODO verwachte resultaten.
 
-Wat heeft de doelgroep van je onderzoek aan het resultaat? Op welke manier zorgt jouw bachelorproef voor een meerwaarde?
+% TODO: mock-up van grafieken met benoemde assen, bv.:
+% - staafdiagram: x = framework (JVM/native), y = opstarttijd (ms)
+% - staafdiagram: x = framework, y = RAM-gebruik (MB) in rust / onder belasting
+% - lijngrafiek: x = aantal gelijktijdige gebruikers, y = p95-latency (ms)
+TODO grafieken (mock-ups).
 
-Hier beschrijf je wat je verwacht uit je onderzoek, met de motivatie waarom. Het is \textbf{niet} erg indien uit je onderzoek andere resultaten en conclusies vloeien dan dat je hier beschrijft: het is dan juist interessant om te onderzoeken waarom jouw hypothesen niet overeenkomen met de resultaten.
-
+% TODO: verwachte conclusie en meerwaarde voor de doelgroep.
+TODO verwachte conclusie en meerwaarde.

@@ -9,7 +9,7 @@
 }
 
 @Book{Staerk2012,
-  author    = {St{\"a}rk, Robert F and Schmid, Joachim and B{\"o}rger, Egon},
+  author    = {Stärk, Robert F and Schmid, Joachim and Börger, Egon},
   date      = {2012},
   title     = {Java and the Java virtual machine: definition, verification, validation},
   doi       = {9783642594953},
@@ -41,27 +41,27 @@
 
 @InCollection{Sharma2024,
   author    = {Sharma, S. and Singh, P. and Sain, J. and Shrivastava, V. and Pandey, A.},
-  title     = {Modern Backend Development Technologies: A Comparative Review and Case Study},
   booktitle = {Lecture Notes in Networks and Systems},
   date      = {2024},
+  title     = {Modern Backend Development Technologies: A Comparative Review and Case Study},
+  doi       = {10.1007/978-981-97-3745-1_12},
   pages     = {139--151},
   publisher = {Springer},
-  doi       = {10.1007/978-981-97-3745-1_12},
 }
 
 @Book{Singh2021,
   author    = {Singh, Nirmal and Dawood, Zack},
-  title     = {Building Microservices with Micronaut},
   date      = {2021},
+  title     = {Building Microservices with Micronaut},
   publisher = {Packt Publishing},
   url       = {https://books.google.be/books?id=7qQ_EAAAQBAJ},
 }
 
 @Online{QuarkusVirtualThreads,
-  author    = {{Quarkus}},
-  title     = {Virtual thread support reference},
-  url       = {https://quarkus.io/version/main/guides/virtual-threads/},
-  urldate   = {2026-12-09},
+  author  = {{Quarkus}},
+  title   = {Virtual thread support reference},
+  url     = {https://quarkus.io/version/main/guides/virtual-threads/},
+  urldate = {2026-12-09},
 }
 
 @Online{Oracle2025,
@@ -81,6 +81,38 @@
   volume       = {21},
   pages        = {287--294},
   doi          = {10.35784/jcsi.2724},
+}
+
+@Article{Cai2020,
+  author       = {Cai, Zengyu and Li, Jingxiao and zhang, Jianwei},
+  date         = {2020-01},
+  journaltitle = {Journal of Physics: Conference Series},
+  title        = {Research on Performance Optimization of Web Application System based on JAVA EE},
+  doi          = {10.1088/1742-6596/1437/1/012039},
+  number       = {1},
+  pages        = {012039},
+  url          = {https://doi.org/10.1088/1742-6596/1437/1/012039},
+  volume       = {1437},
+  abstract     = {With the development of informatization, the Web application system is being used by more and more enterprises and institutions. With the increase of the user group, the concurrent visits are increasing, which leads to the poor service quality of Web system. Several high-concurrency solutions existed, but they address only one aspect of the performance problem, and small and medium enterprises need to consider the cost. This paper will analyze the performance factors affecting the Web application system through multiple levels, aiming to build a Web application system with high availability, high concurrency, high expansion and less cost. Based on the factors affecting the performance of the Web application system, the project of the online mall system was optimized, and the service support of the Web application system was adjusted to make it more suitable for the system requirements. Besides, related SQL statements were optimized, Java code layer was optimized, user experience layer was optimized, and performance testing and analysis were completed.},
+  publisher    = {IOP Publishing},
+}
+
+@InProceedings{Navarro2023,
+  author    = {Navarro, Arthur and Ponge, Julien and Le Mou{\"e}l, Fr{\'e}d{\'e}ric and Escoffier, Cl{\'e}ment},
+  booktitle = {Proceedings of the 17th ACM International Conference on Distributed and Event-Based Systems},
+  date      = {2023},
+  title     = {Considerations for integrating virtual threads in a Java framework: a Quarkus example in a resource-constrained environment},
+  doi       = {10.1145/3583678.3596895},
+  isbn      = {9798400701221},
+  location  = {Neuchatel, Switzerland},
+  pages     = {103–114},
+  publisher = {Association for Computing Machinery},
+  series    = {DEBS '23},
+  url       = {https://doi.org/10.1145/3583678.3596895},
+  abstract  = {Virtual threads are a highly anticipated feature in the Java world, aiming at improving resource efficiency in the JVM for I/O intensive operations while simplifying developer experience. This feature keeps the traditional thread abstraction and makes it compatible with most of the existing Java applications, allowing developers preferring synchronous imperative abstractions to benefit from better performance without switching to asynchronous and reactive programming models. However, limitations currently hinder the usability of virtual threads. These limitations must be considered when building a piece of software around virtual threads for they might have non-trivial effects. This paper (i) discusses the different strategies envisioned to leverage virtual threads in the Quarkus framework, (ii) gives an overview of the final implementation, (iii) presents the benchmark used to characterize the benefits of using virtual threads in a typical container environment where resources are scarce compared to using Quarkus with traditional thread pools and Quarkus with reactive libraries ; (iv) results are interpreted and discussed. Our study reveals that the integration of virtual threads in Quarkus doesn't perform as well as Quarkus-reactive. This seems to be due to a mismatch between the core hypothesis of Netty and virtual threads regarding the amount of threads available.},
+  address   = {New York, NY, USA},
+  keywords  = {concurrency, virtual threads, benchmarking, java, reactive programming},
+  numpages  = {12},
 }
 
 @Comment{jabref-meta: databaseType:biblatex;}

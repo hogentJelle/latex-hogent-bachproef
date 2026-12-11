@@ -1,3 +1,4 @@
+% !TEX root = VanHorenJelle-BPvoorstel.tex
 %---------- Inleiding ---------------------------------------------------------
 
 \section{Inleiding}%
@@ -42,8 +43,8 @@ TODO doelgroep.
       opstart?
     \item Hoe gedraagt de Java Virtual Machine zich in een containeromgeving
       (Docker, Kubernetes) qua geheugen en opstarttijd?
-    \item Welke metrieken bepalen of een REST API ``performant'' en
-      ``resource-efficiënt'' is, en hoe meet je die objectief?
+    \item Welke metrieken bepalen of een REST API ``performant`` en
+      ``resource-efficiënt`` is, en hoe meet je die objectief?
   \end{itemize}
 \end{deelvragenprobleem}
 
@@ -52,9 +53,8 @@ TODO doelgroep.
     \item Welke Java-frameworks en -technologieën bestaan er om performantie
       en resourcegebruik te verbeteren (longlist), en welke zijn relevant
       voor dit onderzoek (shortlist)?
-    \item Via welke technieken (bv.\ compile-time dependency injection,
-      GraalVM native image, virtual threads) pakken Quarkus en Micronaut de
-      knelpunten van Spring Boot aan?
+    \item Via welke technieken (bv.\ GraalVM native image, virtual threads) pakken Quarkus en Micronaut de
+       tekortkomingen van Spring Boot aan en welke pakken deze frameworks niet aan?
     \item Wat zijn de nadelen en beperkingen van deze alternatieven
       (buildtijd, reflectie, ecosysteem, leercurve)?
     \item Welke stappen en praktische problemen zijn er bij het migreren van
@@ -78,7 +78,7 @@ TODO onderzoeksdoelstelling.
 \label{sec:literatuurstudie}
 
 % Bronvermelding BINNEN de zin, meteen bij de bewering.
-% \autocite{KEY} => (Auteur, jaar)   \textcite{KEY} => Auteur (jaar)
+% \autocite{KEY} => (Auteur, jaar)   \autocite{KEY} => Auteur (jaar)
 
 \subsection{Probleemdomein: resourcegebruik van Java-applicaties}
 
@@ -103,11 +103,12 @@ TODO tekst oplossingsdomein.
 \subsection{Gelijkaardig onderzoek}
 
 % TODO: wat concluderen bestaande vergelijkingen, en wat doe jij anders?
-% - \textcite{Wycislik2023}: vergelijking JVM-frameworks voor microservices.
-% - \textcite{Jelen2021}: Spring Boot vs Micronaut vs Quarkus.
-% - \textcite{Sharma2024}: vergelijking backendtechnologieën.
+\autocite{Wycislik2023}: vergelijking JVM-frameworks voor microservices.
+\autocite{Jelen2021}: Spring Boot vs Micronaut vs Quarkus.
+\autocite{Sharma2024}: vergelijking backendtechnologieën.
+\autocite{Cai2020}: hoe optimalisatie in code kan worden behaald in Java.
 % Jouw meerwaarde: JVM én native, Node.js-baseline, migratiestrategie, casus.
-TODO gelijkaardig onderzoek en de leemte die jouw onderzoek opvult.
+TODO gelijkaardig onderzoek en de leegte die jouw onderzoek opvult.
 
 %---------- Methodologie ------------------------------------------------------
 
@@ -131,6 +132,9 @@ TODO.
 TODO.
 
 \paragraph{Fase 3 — Proof-of-concept (TODO weken)}
+Er is nood aan een baseline dus wat is de meest standaard waarde eerste zicht gewoon een react/nextjs applicatie
+waar er testen zijn bij geschreven (deze testen moeten dan dus bij elke) en een database klaar staat die voor de andere opgezette applicaties ook werkt.
+dus database met many to many alle CRUDs mogelijk
 % Dezelfde REST API (groot genoeg, niet te klein: CRUD + database + …)
 % in elk framework, JVM én native. Zelfde database en functioneel gedrag.
 % Variabelen isoleren: zelfde hardware, Docker-limieten, Java-versie/distributie.

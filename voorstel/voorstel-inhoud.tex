@@ -2,7 +2,7 @@
 
 \section{Inleiding}%
 \label{sec:inleiding}
-Zoals Figuur~\ref{fig:tiobe} toont, blijft Java al meer dan twintig jaar één van de meest populairste programmeertalen.
+Zoals Figuur~\ref{fig:tiobe} toont, blijft Java al meer dan twintig jaar een van de populairste programmeertalen.
 Voor webapplicaties is Spring Boot een van de meest gebruikte Java-frameworks, maar het kampt met een relatief hoog geheugengebruik en een trage opstarttijd \autocite{Jelen2021, Wycislik2023}.
 Die nadelen wegen zwaarder door in een microservicearchitectuur \autocite{LewisFowler2014}: hier bestaat een applicatie uit veel kleine services die elk in meerdere instanties draaien en snel op- en afgeschaald worden om de vraag te volgen.
 Elke extra instantie vraagt geheugen, en elke seconde opstarttijd vertraagt het opschalen.
@@ -26,18 +26,14 @@ Er bestaan vandaag meerdere moderne frameworks, zoals Quarkus en Micronaut, die 
 \label{subsec:onderzoeksvragen}
 \begin{hoofdvraag}
   In hoeverre kan het resourcegebruik (geheugen, opstarttijd, imagegrootte) en de performantie verbeterd worden van een Java REST API ten opzichte
-  van Spring Boot, zowel op de JVM als met native image's, en welke stappen zijn nodig om een bestaande Spring Boot-applicatie te migreren?
+  van Spring Boot, zowel op de JVM als met native images, en welke stappen zijn nodig om een bestaande Spring Boot-applicatie te migreren?
 \end{hoofdvraag}
 
 \begin{deelvragenprobleem}
   \begin{enumerate}
-    \item Welke factoren bij het opstarten en uitvoeren van een Spring
-      Boot-applicatie zorgen voor een hoog geheugengebruik en een trage
-      opstart?
-    \item Hoe gedraagt de Java Virtual Machine zich in een containeromgeving
-      (Docker, Kubernetes) qua geheugen en opstarttijd?
-    \item Welke metrieken bepalen of een REST API ``performant`` en
-      ``resource-efficiënt`` is, en hoe meet je die objectief?
+    \item Welke factoren bij het opstarten en uitvoeren van een Spring Boot-applicatie zorgen voor een hoog geheugengebruik en een trage opstart?
+    \item Hoe gedraagt de Java Virtual Machine zich in een containeromgeving (Docker, Kubernetes) qua geheugen en opstarttijd?
+    \item Welke metrieken bepalen of een REST API ``performant'' en ``resource-efficiënt'' is, en hoe meet je die objectief?
   \end{enumerate}
 \end{deelvragenprobleem}
 
@@ -45,9 +41,8 @@ Er bestaan vandaag meerdere moderne frameworks, zoals Quarkus en Micronaut, die 
   \begin{enumerate}
     \item Welke Java-frameworks en -technologieën bestaan er om performantie en resourcegebruik te verbeteren (longlist), en welke zijn relevant voor dit onderzoek (shortlist)?
     \item Via welke technieken (bv.\ GraalVM native image, virtual threads) pakken andere Java-frameworks de tekortkomingen van Spring Boot aan?
-    \item Welke tekortkomingen kunnen niet worden aangepakt in Java (Object-Oriented taal)?
     \item Wat zijn de nadelen en beperkingen van deze alternatieven (buildtijd, reflectie, ecosysteem, leercurve)?
-    \item Welke applicaties zijn verbeterbaar door deze technieken (hoeveel gebruikers maken het waard)?
+    \item Vanaf welke belasting of schaal levert een overstap een merkbaar voordeel op?
     \item Welke stappen en praktische problemen zijn er bij het migreren van een Spring Boot-applicatie naar Quarkus of Micronaut?
   \end{enumerate}
 \end{deelvragenoplossing}
@@ -55,32 +50,32 @@ Er bestaan vandaag meerdere moderne frameworks, zoals Quarkus en Micronaut, die 
 \subsection{Doelstelling}
 \label{subsec:doelstelling}
 In dit onderzoek probeer ik het volgende aan te leveren:
-\begin{Poc}
-  \begin{itemize}
-    \item Baseline Node.js applicatie waarmee de andere applicaties worden vergeleken
-    \item Applicaties op basis van de gevonden technologiën die hetzelfde functioneel zijn.
-    \item Eénzelfde database die voor alle applicaties werkt.
-  \end{itemize}
-\end{Poc}
-\begin{Benchmark opstelling}
-  \begin{itemize}
-    \item Test scripts die te samen draaien om high concurrency na te bootsen.
-    \item Automatische statistiek verzameling tijdens het draaien van de testen.
-    \item Mogelijk maken om parameters te isoleren.
-  \end{itemize}
-\end{Benchmark opstelling}
-\begin{Een vergelijkingsrapport}
-  \begin{itemize}
-    \item Een overzicht van de voor- en nadelen van de gebruikte technologiën.
-    \item Voorstel maken voor soorten applicaties welk framework deze best gebruiken.
-  \end{itemize}
-\end{Een vergelijkingsrapport}
-\begin{Migratieplan}
-  \begin{itemize}
-    \item Hoe je van technologie kunt veranderen.
-    \item Wat de verwachte inzet is om dan de migratie uit te voeren.
-  \end{itemize}
-\end{Migratieplan}
+\paragraph{Proof-of-concept}
+\begin{itemize}
+  \item Een Node.js-applicatie als baseline waarmee de andere applicaties worden vergeleken.
+  \item Applicaties op basis van de gevonden technologieën die functioneel identiek zijn.
+  \item Eenzelfde database die voor alle applicaties werkt.
+\end{itemize}
+
+\paragraph{Benchmarkopstelling}
+\begin{itemize}
+  \item Testscripts die samen draaien om veel gelijktijdige gebruikers te simuleren.
+  \item Automatische statistiekverzameling tijdens het uitvoeren van de testen.
+  \item Parameters afzonderlijk kunnen variëren.
+\end{itemize}
+
+\paragraph{Vergelijkingsrapport}
+\begin{itemize}
+  \item Een overzicht van de voor- en nadelen van de gebruikte technologieën.
+  \item Een aanbeveling welk framework het best past bij welk type applicatie.
+\end{itemize}
+
+\paragraph{Migratieplan}
+\begin{itemize}
+  \item Een stappenplan om van het ene framework naar het andere over te stappen.
+  \item Een inschatting van de inspanning die nodig is om de migratie uit te voeren.
+\end{itemize}
+
 
 %---------- Literatuurstudie --------------------------------------------------
 
@@ -88,7 +83,7 @@ In dit onderzoek probeer ik het volgende aan te leveren:
 \label{sec:literatuurstudie}
 
 % Bronvermelding BINNEN de zin, meteen bij de bewering.
-% \autocite{KEY} => (Auteur, jaar)   \autocite{KEY} => Auteur (jaar)
+% \autocite{KEY} => (Auteur, jaar)   \textcite{KEY} => Auteur (jaar)
 
 \subsection{Probleemdomein: resourcegebruik van Java-applicaties}
 
@@ -113,10 +108,10 @@ TODO tekst oplossingsdomein.
 \subsection{Gelijkaardig onderzoek}
 
 % TODO: wat concluderen bestaande vergelijkingen, en wat doe jij anders?
-\autocite{Wycislik2023}: vergelijking JVM-frameworks voor microservices.
-\autocite{Jelen2021}: Spring Boot vs Micronaut vs Quarkus.
-\autocite{Sharma2024}: vergelijking backendtechnologieën.
-\autocite{Cai2020}: hoe optimalisatie in code kan worden behaald in Java.
+\textcite{Wycislik2023}: vergelijking JVM-frameworks voor microservices.
+\textcite{Jelen2021}: Spring Boot vs Micronaut vs Quarkus.
+\textcite{Sharma2024}: vergelijking backendtechnologieën.
+\textcite{Cai2020}: hoe optimalisatie in code kan worden behaald in Java.
 % Jouw meerwaarde: JVM én native, Node.js-baseline, migratiestrategie, casus.
 TODO gelijkaardig onderzoek en de leegte die jouw onderzoek opvult.
 
@@ -142,9 +137,9 @@ TODO.
 TODO.
 
 \paragraph{Fase 3 — Proof-of-concept (TODO weken)}
-Er is nood aan een baseline dus wat is de meest standaard waarde eerste zicht gewoon een react/nextjs applicatie
-waar er testen zijn bij geschreven (deze testen moeten dan dus bij elke) en een database klaar staat die voor de andere opgezette applicaties ook werkt.
-dus database met many to many alle CRUDs mogelijk
+Eerst wordt een baseline opgezet: een Node.js-applicatie met bijhorende testen, die later voor elke applicatie hergebruikt worden.
+Daarnaast wordt een database voorzien die door alle applicaties gedeeld wordt.
+Het datamodel bevat een many-to-many-relatie, zodat alle CRUD-operaties mogelijk zijn.
 % Dezelfde REST API (groot genoeg, niet te klein: CRUD + database + …)
 % in elk framework, JVM én native. Zelfde database en functioneel gedrag.
 % Variabelen isoleren: zelfde hardware, Docker-limieten, Java-versie/distributie.

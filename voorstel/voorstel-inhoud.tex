@@ -1,22 +1,22 @@
-% !TEX root = VanHorenJelle-BPvoorstel.tex
 %---------- Inleiding ---------------------------------------------------------
 
 \section{Inleiding}%
 \label{sec:inleiding}
-
+Zoals figuur toont is java nog steeds een heel populaire manier om applicaties te maken.
+Waarbij Spring Boot het grootste framework is maar deze heeft wel nog steeds tekortkomingen als het komt tot geheugengebruik en opstarttijd.
+Door het opkomen van microservices die sneller kunnen reageren op de vraag van de gebruikers zijn opstarttijd en geheugengebruik grote bottlenecks geworden.
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\linewidth]{../graphics/tiobe-grafiek}
+  \caption{Evolutie van de populariteit van programmeertalen volgens de TIOBE Index \autocite{TIOBE2026}.}
+  \label{fig:tiobe}
+\end{figure}
 % TODO: Kader het thema (1 à 2 paragrafen).
 % - Java en Spring Boot zijn de standaard voor enterprise-backends / REST API's.
 % - Die applicaties draaien steeds vaker in containers (Docker, Kubernetes)
 %   en serverless omgevingen, waar je betaalt per geheugen en per opstart.
 % - Moderne frameworks (Quarkus, Micronaut) en GraalVM native image beloven
 %   een lager resourcegebruik.
-TODO kadering van het thema.
-
-% TODO: Doelgroep — concreet, géén "bedrijven" of "developers" in het algemeen.
-% Bv. het ontwikkelteam van de co-promotor (Synalco) dat Spring Boot-API's
-% in containers draait.
-TODO doelgroep.
-
 \begin{probleemstelling}
   % TODO: concrete casus! Waar loopt het mis, bij wie, en hoe merk je het?
   % Bv.: Synalco draait X Spring Boot REST API's in Kubernetes. Elke instantie
@@ -28,12 +28,9 @@ TODO doelgroep.
 
 \begin{hoofdvraag}
   % Geen ja-neevraag, geen opzoekvraag.
-  % TODO: definitief maken met je promotor.
-  In hoeverre verbeteren Quarkus en Micronaut het resourcegebruik (geheugen,
-  opstarttijd, imagegrootte) en de performantie van een REST API ten opzichte
-  van Spring Boot, zowel op de JVM als als native image, en welke stappen zijn
-  nodig om een bestaande Spring Boot-applicatie naar het beste alternatief te
-  migreren?
+  In hoeverre kan het resourcegebruik (geheugen, opstarttijd, imagegrootte) en de performantie verbeterd worden van een Java REST API ten opzichte
+  van Spring Boot, zowel op de JVM als met native image, en welke stappen zijn
+  nodig om een bestaande Spring Boot-applicatie naar het beste passende alternatief te migreren?
 \end{hoofdvraag}
 
 \begin{deelvragenprobleem}
@@ -50,15 +47,12 @@ TODO doelgroep.
 
 \begin{deelvragenoplossing}
   \begin{itemize}
-    \item Welke Java-frameworks en -technologieën bestaan er om performantie
-      en resourcegebruik te verbeteren (longlist), en welke zijn relevant
-      voor dit onderzoek (shortlist)?
-    \item Via welke technieken (bv.\ GraalVM native image, virtual threads) pakken Quarkus en Micronaut de
-       tekortkomingen van Spring Boot aan en welke pakken deze frameworks niet aan?
-    \item Wat zijn de nadelen en beperkingen van deze alternatieven
-      (buildtijd, reflectie, ecosysteem, leercurve)?
-    \item Welke stappen en praktische problemen zijn er bij het migreren van
-      een Spring Boot-applicatie naar Quarkus of Micronaut?
+    \item Welke Java-frameworks en -technologieën bestaan er om performantie en resourcegebruik te verbeteren (longlist), en welke zijn relevant voor dit onderzoek (shortlist)?
+    \item Via welke technieken (bv.\ GraalVM native image, virtual threads) pakken andere Java-frameworks de tekortkomingen van Spring Boot aan?
+    \item Welke tekortkomingen kunnen niet worden aangepakt in Java (Object-Oriented taal)?
+    \item Wat zijn de nadelen en beperkingen van deze alternatieven (buildtijd, reflectie, ecosysteem, leercurve)?
+    \item Welke applicaties zijn verbeterbaar door deze technieken (hoeveel gebruikers maken het waard)?
+    \item Welke stappen en praktische problemen zijn er bij het migreren van een Spring Boot-applicatie naar Quarkus of Micronaut?
   \end{itemize}
 \end{deelvragenoplossing}
 
@@ -71,6 +65,8 @@ TODO doelgroep.
 % - een vergelijkingsrapport met aanbeveling;
 % - een migratiestappenplan.
 TODO onderzoeksdoelstelling.
+Wat moet ik hebben gevonden om een goede vergelijking te hebben
+- zelfde db
 
 %---------- Literatuurstudie --------------------------------------------------
 
@@ -179,5 +175,4 @@ TODO verwachte resultaten.
 % - lijngrafiek: x = aantal gelijktijdige gebruikers, y = p95-latency (ms)
 TODO grafieken (mock-ups).
 
-% TODO: verwachte conclusie en meerwaarde voor de doelgroep.
 TODO verwachte conclusie en meerwaarde.

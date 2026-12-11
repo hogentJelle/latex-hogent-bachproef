@@ -2,39 +2,35 @@
 
 \section{Inleiding}%
 \label{sec:inleiding}
-Zoals figuur toont is java nog steeds een heel populaire manier om applicaties te maken.
-Waarbij Spring Boot het grootste framework is maar deze heeft wel nog steeds tekortkomingen als het komt tot geheugengebruik en opstarttijd.
-Door het opkomen van microservices die sneller kunnen reageren op de vraag van de gebruikers zijn opstarttijd en geheugengebruik grote bottlenecks geworden.
-\begin{figure}[htbp]
+Zoals Figuur~\ref{fig:tiobe} toont, blijft Java al meer dan twintig jaar één van de meest populairste programmeertalen.
+Voor webapplicaties is Spring Boot een van de meest gebruikte Java-frameworks, maar het kampt met een relatief hoog geheugengebruik en een trage opstarttijd \autocite{Jelen2021, Wycislik2023}.
+Die nadelen wegen zwaarder door in een microservicearchitectuur \autocite{LewisFowler2014}: hier bestaat een applicatie uit veel kleine services die elk in meerdere instanties draaien en snel op- en afgeschaald worden om de vraag te volgen.
+Elke extra instantie vraagt geheugen, en elke seconde opstarttijd vertraagt het opschalen.
+
+\begin{figure*}[t]
   \centering
-  \includegraphics[width=\linewidth]{../graphics/tiobe-grafiek}
+  \includegraphics[width=\textwidth]{../graphics/tiobe-grafiek}
   \caption{Evolutie van de populariteit van programmeertalen volgens de TIOBE Index \autocite{TIOBE2026}.}
   \label{fig:tiobe}
-\end{figure}
-% TODO: Kader het thema (1 à 2 paragrafen).
-% - Java en Spring Boot zijn de standaard voor enterprise-backends / REST API's.
-% - Die applicaties draaien steeds vaker in containers (Docker, Kubernetes)
-%   en serverless omgevingen, waar je betaalt per geheugen en per opstart.
-% - Moderne frameworks (Quarkus, Micronaut) en GraalVM native image beloven
-%   een lager resourcegebruik.
+\end{figure*}
+
+Er bestaan vandaag meerdere moderne frameworks, zoals Quarkus en Micronaut, die een kortere opstarttijd en een lager resourcegebruik dan Spring Boot beloven.
 \begin{probleemstelling}
-  % TODO: concrete casus! Waar loopt het mis, bij wie, en hoe merk je het?
-  % Bv.: Synalco draait X Spring Boot REST API's in Kubernetes. Elke instantie
-  % gebruikt veel RAM en start traag op, waardoor opschalen traag gaat en de
-  % infrastructuurkost hoog is. Oorzaak: veel werk bij het opstarten
-  % (classpath scanning, reflectie, proxies, JIT-opwarming).
-  TODO concrete probleemstelling.
+  Traditionele Java-frameworks zoals Spring Boot hebben een relatief hoog geheugengebruik en een trage opstarttijd, de zogenaamde \textit{cold start} \autocite{Zhang2021}.
+  In cloudomgevingen waar applicaties als microservices of \textit{serverless} functies draaien, wegen die nadelen zwaar door: bij elke piek in de vraag starten nieuwe instanties op, waardoor een trage opstart rechtstreeks de responstijd verhoogt.
+  Omdat cloudproviders aanrekenen op basis van gebruikt geheugen en rekentijd, leidt een hoog resourcegebruik bovendien tot hogere kosten.
+  Dit is een probleem voor Java-ontwikkelaars die applicaties bouwen voor cloudomgevingen en daarbij snelle schaalbaarheid willen combineren met beperkte infrastructuurkosten.
 \end{probleemstelling}
 
+\subsection{Onderzoeksvragen}
+\label{subsec:onderzoeksvragen}
 \begin{hoofdvraag}
-  % Geen ja-neevraag, geen opzoekvraag.
   In hoeverre kan het resourcegebruik (geheugen, opstarttijd, imagegrootte) en de performantie verbeterd worden van een Java REST API ten opzichte
-  van Spring Boot, zowel op de JVM als met native image, en welke stappen zijn
-  nodig om een bestaande Spring Boot-applicatie naar het beste passende alternatief te migreren?
+  van Spring Boot, zowel op de JVM als met native image's, en welke stappen zijn nodig om een bestaande Spring Boot-applicatie te migreren?
 \end{hoofdvraag}
 
 \begin{deelvragenprobleem}
-  \begin{itemize}
+  \begin{enumerate}
     \item Welke factoren bij het opstarten en uitvoeren van een Spring
       Boot-applicatie zorgen voor een hoog geheugengebruik en een trage
       opstart?
@@ -42,31 +38,49 @@ Door het opkomen van microservices die sneller kunnen reageren op de vraag van d
       (Docker, Kubernetes) qua geheugen en opstarttijd?
     \item Welke metrieken bepalen of een REST API ``performant`` en
       ``resource-efficiënt`` is, en hoe meet je die objectief?
-  \end{itemize}
+  \end{enumerate}
 \end{deelvragenprobleem}
 
 \begin{deelvragenoplossing}
-  \begin{itemize}
+  \begin{enumerate}
     \item Welke Java-frameworks en -technologieën bestaan er om performantie en resourcegebruik te verbeteren (longlist), en welke zijn relevant voor dit onderzoek (shortlist)?
     \item Via welke technieken (bv.\ GraalVM native image, virtual threads) pakken andere Java-frameworks de tekortkomingen van Spring Boot aan?
     \item Welke tekortkomingen kunnen niet worden aangepakt in Java (Object-Oriented taal)?
     \item Wat zijn de nadelen en beperkingen van deze alternatieven (buildtijd, reflectie, ecosysteem, leercurve)?
     \item Welke applicaties zijn verbeterbaar door deze technieken (hoeveel gebruikers maken het waard)?
     \item Welke stappen en praktische problemen zijn er bij het migreren van een Spring Boot-applicatie naar Quarkus of Micronaut?
-  \end{itemize}
+  \end{enumerate}
 \end{deelvragenoplossing}
 
-% TODO: Onderzoeksdoelstelling — wanneer is je bachelorproef een succes?
-% Concreet eindresultaat, bv.:
-% - een PoC: dezelfde REST API in Spring Boot, Quarkus en Micronaut
-%   (JVM + native), met een Node.js-baseline met dezelfde database en
-%   hetzelfde functionele gedrag;
-% - een reproduceerbare benchmark-opstelling (in je GitHub-repo);
-% - een vergelijkingsrapport met aanbeveling;
-% - een migratiestappenplan.
-TODO onderzoeksdoelstelling.
-Wat moet ik hebben gevonden om een goede vergelijking te hebben
-- zelfde db
+\subsection{Doelstelling}
+\label{subsec:doelstelling}
+In dit onderzoek probeer ik het volgende aan te leveren:
+\begin{Poc}
+  \begin{itemize}
+    \item Baseline Node.js applicatie waarmee de andere applicaties worden vergeleken
+    \item Applicaties op basis van de gevonden technologiën die hetzelfde functioneel zijn.
+    \item Eénzelfde database die voor alle applicaties werkt.
+  \end{itemize}
+\end{Poc}
+\begin{Benchmark opstelling}
+  \begin{itemize}
+    \item Test scripts die te samen draaien om high concurrency na te bootsen.
+    \item Automatische statistiek verzameling tijdens het draaien van de testen.
+    \item Mogelijk maken om parameters te isoleren.
+  \end{itemize}
+\end{Benchmark opstelling}
+\begin{Een vergelijkingsrapport}
+  \begin{itemize}
+    \item Een overzicht van de voor- en nadelen van de gebruikte technologiën.
+    \item Voorstel maken voor soorten applicaties welk framework deze best gebruiken.
+  \end{itemize}
+\end{Een vergelijkingsrapport}
+\begin{Migratieplan}
+  \begin{itemize}
+    \item Hoe je van technologie kunt veranderen.
+    \item Wat de verwachte inzet is om dan de migratie uit te voeren.
+  \end{itemize}
+\end{Migratieplan}
 
 %---------- Literatuurstudie --------------------------------------------------
 

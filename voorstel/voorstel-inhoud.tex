@@ -84,9 +84,9 @@ In dit onderzoek probeer ik het volgende aan te leveren:
 
 % Bronvermelding BINNEN de zin, meteen bij de bewering.
 % \autocite{KEY} => (Auteur, jaar)   \textcite{KEY} => Auteur (jaar)
-
-\subsection{Probleemdomein: resourcegebruik van Java-applicaties}
-
+Voordat een PoC kan worden opgemaakt moeten eerst alle problemen goed worden vastgesteld.
+Hoe verdeeld de Java Virtual Machine de resources wat neemt het meeste resources in.
+\subsection{Resourcegebruik van Java-applicaties}
 % TODO:
 % - Werking van de JVM: class loading, JIT, heap/native memory
 %   \autocite{Staerk2012}.
@@ -94,16 +94,14 @@ In dit onderzoek probeer ik het volgende aan te leveren:
 % - JVM in containers: geheugenlimieten, cold start bij serverless
 %   \autocite{Zhang2021}.
 % - Waarom Spring Boot zwaar is bij het opstarten (reflectie, scanning, proxies).
-TODO tekst probleemdomein.
-
-\subsection{Oplossingsdomein: moderne Java-frameworks}
-
+Hoe exact werkt de Java VM en Spring Boot en hoe kunnen we dit tracken.
+\subsection{Moderne Java-frameworks}
 % TODO:
 % - Quarkus en Micronaut: compile-time DI / build-time processing.
 % - GraalVM native image (ook beschikbaar voor Spring Boot 3!).
 % - Virtual threads \autocite{QuarkusVirtualThreads}.
 % - Micronaut \autocite{Singh2021}.
-TODO tekst oplossingsdomein.
+Welke frameworks bestaan er en wat doen deze anders dan Spring Boot.
 
 \subsection{Gelijkaardig onderzoek}
 
@@ -112,60 +110,38 @@ TODO tekst oplossingsdomein.
 \textcite{Jelen2021}: Spring Boot vs Micronaut vs Quarkus.
 \textcite{Sharma2024}: vergelijking backendtechnologieën.
 \textcite{Cai2020}: hoe optimalisatie in code kan worden behaald in Java.
-% Jouw meerwaarde: JVM én native, Node.js-baseline, migratiestrategie, casus.
-TODO gelijkaardig onderzoek en de leegte die jouw onderzoek opvult.
+JVM én native, Node.js-baseline, migratiestrategie, en hopelijk ook andere kijk op optimalisatie van JVM
 
 %---------- Methodologie ------------------------------------------------------
 
 \section{Methodologie}%
 \label{sec:methodologie}
 
-% TODO: Elke deelvraag moet door minstens één stap beantwoord worden.
-% Type onderzoek: vergelijkende studie + PoC. Geen enquêtes.
+Dit onderzoek is een vergelijkende studie, ondersteund door een proof-of-concept (PoC), en verloopt in zes fasen.
 
-\paragraph{Fase 1 — Literatuurstudie (TODO weken)}
-% Beantwoordt: deelvragen probleemdomein 1–3, oplossingsdomein 2–3.
-% Deliverable: hoofdstuk literatuurstudie.
-TODO.
+\paragraph{Fase 1 — Literatuurstudie}
+Eerst wordt bestudeerd hoe de JVM geheugen beheert en waarom Spring Boot traag opstart, hoe de JVM zich gedraagt in containers \autocite{Staerk2012, Zhang2021}en met welke technieken moderne frameworks dit aanpakken, zoals GraalVM native images en virtual threads\autocite{QuarkusVirtualThreads, Singh2021}.
 
-\paragraph{Fase 2 — Longlist en shortlist (TODO weken)}
-% Beantwoordt: oplossingsdomein 1.
-% Longlist: Spring Boot, Quarkus, Micronaut, Helidon, Vert.x, Javalin, …
-% Shortlist-criteria (bv. maturiteit, community, native-ondersteuning,
-% REST-ondersteuning). Node.js enkel als baseline.
-% Deliverable: requirements + tabel longlist/shortlist.
-TODO.
+\paragraph{Fase 2 — Identificeren van technologiën}
+Op basis van de literatuur wordt een longlist van Java-frameworks opgesteld, die het probleem zouden kunnen verhelpen.
+Aan de hand van criteria zoals native-ondersteuning, maturiteit en community wordt die herleid tot een shortlist van twee à drie frameworks, naast Spring Boot als referentie.
 
-\paragraph{Fase 3 — Proof-of-concept (TODO weken)}
-Eerst wordt een baseline opgezet: een Node.js-applicatie met bijhorende testen, die later voor elke applicatie hergebruikt worden.
-Daarnaast wordt een database voorzien die door alle applicaties gedeeld wordt.
-Het datamodel bevat een many-to-many-relatie, zodat alle CRUD-operaties mogelijk zijn.
-% Dezelfde REST API (groot genoeg, niet te klein: CRUD + database + …)
-% in elk framework, JVM én native. Zelfde database en functioneel gedrag.
-% Variabelen isoleren: zelfde hardware, Docker-limieten, Java-versie/distributie.
-% Deliverable: code in GitHub-repo.
-TODO.
+\paragraph{Fase 3 — Proof-of-concept}
+Eerst wordt een Node.js-applicatie als baseline gebouwd, met testen die voor elke applicatie hergebruikt kunnen worden en een gedeelde database die complex genoeg is.
+Daarna wordt dezelfde REST API gebouwd in Spring Boot en in elk gekozen framework van de shortlist, telkens op de JVM en als een native image.
+Alle applicaties draaien in Docker op dezelfde hardware, met dezelfde limieten en Java-versie.
 
-\paragraph{Fase 4 — Metingen (TODO weken)}
-% Metrieken: opstarttijd (tot eerste response), RAM in rust en onder belasting,
-% imagegrootte, throughput (req/s), latency (p50/p95/p99), CPU-gebruik.
-% Tools: bv. Docker stats, k6/JMeter/Gatling, Prometheus/Grafana.
-% Meerdere herhalingen, warm-up apart meten.
-% Deliverable: ruwe data + analyse.
-TODO.
+\paragraph{Fase 4 — Metingen}
+Met een loadtesting-tool zoals k6 \autocite{GrafanaLabs2026}wordt een oplopend aantal gelijktijdige gebruikers gesimuleerd.
+Daarbij worden opstarttijd, geheugengebruik, imagegrootte, throughput, latency en CPU-gebruik automatisch gemeten.
+Elke test wordt meerdere keren herhaald, met een aparte opwarmfase voor de JVM.
 
-\paragraph{Fase 5 — Migratie (TODO weken)}
-% Beantwoordt: oplossingsdomein 4.
-% Migreer de Spring Boot-PoC naar het beste alternatief en documenteer
-% elke stap en elk probleem.
-% Deliverable: migratiestappenplan.
-TODO.
+\paragraph{Fase 5 — Migratie}
+De Spring Boot-applicatie wordt gemigreerd naar het best scorende framework.
+Elke stap en elk probleem wordt gedocumenteerd, wat resulteert in een stappenplan met een inschatting van de inspanning.
 
-\paragraph{Fase 6 — Conclusie en rapportage (TODO weken)}
-% Deliverable: scriptie + aanbeveling voor de doelgroep.
-TODO.
-
-% TODO (optioneel): een tabel of Gantt-grafiek met de tijdsplanning.
+\paragraph{Fase 6 — Conclusie}
+De resultaten worden samengebracht in een vergelijkingsrapport met een aanbeveling over welk framework het best past bij welk type applicatie.
 
 %---------- Verwachte resultaten ----------------------------------------------
 
